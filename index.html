@@ -1,6 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Treehouse cabin</title>
-<meta name="claude:search" content="Interactive 3D model of a wooden cabin treehouse with two desks, chairs, a sofa, a coffee table and a TV above the door. Rotate and zoom the view, drag furniture around, open the door and show the roof.">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>*{box-sizing:border-box}body{margin:0;font-size:14px}</style>
+<title>Ali & Sajju's Hideout</title>
+<meta name="claude:search" content="Interactive 3D model of a wooden cabin on the ground with two desks, chairs, a sofa, a coffee table and a TV above the door. Rotate and zoom the view, drag furniture around, open the door and show the roof.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* full-screen 3D view, controls in a bottom dock */
@@ -20,7 +25,9 @@ button[aria-pressed="true"]{background:var(--moss);border-color:var(--moss);colo
 button:focus-visible{outline:2px solid var(--moss);outline-offset:2px}
 #msg{padding:20px;margin-top:60px}
 </style>
-<div id="view"><h1>Treehouse cabin<small>Drag furniture to move it. Drag anywhere else to look around.</small></h1></div>
+</head>
+<body>
+<div id="view"><h1>Ali &amp; Sajju's Hideout<small>Drag furniture to move it. Drag anywhere else to look around.</small></h1></div>
 <div id="dock">
   <div class="row" id="items" aria-label="Choose an item"></div>
   <div class="row">
@@ -55,19 +62,11 @@ const cyl=(a,b,h,c,x,y,z,p)=>mesh(new THREE.CylinderGeometry(a,b,h,12),c,x,y,z,p
 function limb(a,b,r1,r2,c){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);
   const m=cyl(r2,r1,d.length(),c,0,0,0);m.position.copy(A).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());}
 
-const W=6,D=5,H=3.3,GROUND=-4;
-const BARK=0x6b4a32,WOOD=0xa9743f,DARK=0x74492a,PLANK=[0xb98553,0xad7a49,0xc08f5c];
+const W=6,D=5,H=3.3,GROUND=-.3;
+const WOOD=0xa9743f,DARK=0x74492a,PLANK=[0xb98553,0xad7a49,0xc08f5c];
 
-// ground and tree
-cyl(8,8.4,.4,0x6f9451,0,GROUND-.2,0);
-limb([0,GROUND,0],[0,-.3,0],1.05,.7,BARK);
-[[-2.6,-1.9],[2.6,-1.9],[-2.6,1.9],[2.6,1.9]].forEach(p=>limb([0,-2.6,0],[p[0],-.3,p[1]],.28,.16,BARK));
-for(let i=0;i<6;i++){const a=i*1.05;limb([0,GROUND+.7,0],[Math.cos(a)*1.8,GROUND,Math.sin(a)*1.8],.38,.1,BARK);}
-limb([0,-2.4,-.4],[-4.5,-.5,-3.6],.45,.3,BARK);limb([-4.5,-.5,-3.6],[-4.4,3,-3.4],.3,.2,BARK);limb([-4.4,3,-3.4],[-4.2,5.4,-3],.2,.08,BARK);
-limb([0,-2.4,-.4],[4.6,-.6,-3.4],.35,.24,BARK);limb([4.6,-.6,-3.4],[4.7,3,-3.2],.24,.12,BARK);
-const leaf=new THREE.IcosahedronGeometry(1,1);
-[[-4.4,5.6,-3,1.7],[-3,5.2,-4,1.3],[-5.2,4.2,-2,1.1],[4.7,3.4,-3.2,1.4],[3.7,4.4,-4,1.1],[-1.4,5.6,-4.6,1.2],[5.2,2.3,-2.2,.9]].forEach((l,i)=>{
-  const m=mesh(leaf,[0x4f7d3a,0x5f8f43,0x42692f][i%3],l[0],l[1],l[2]);m.scale.setScalar(l[3]);});
+// ground
+cyl(9,9.2,.4,0x6f9451,0,GROUND-.2,0);
 
 // deck, floor planks, railing, ladder
 box(W+1.6,.24,D+1.8,DARK,0,-.18,-.1);
@@ -77,8 +76,7 @@ function rail(x1,z1,x2,z2){const len=Math.hypot(x2-x1,z2-z1),n=Math.ceil(len/.8)
   for(let i=0;i<=n;i++)box(.09,.85,.09,DARK,x1+(x2-x1)*i/n,.34,z1+(z2-z1)*i/n);
   box(x1===x2?.1:len,.08,x1===x2?len:.1,WOOD,(x1+x2)/2,.78,(z1+z2)/2);}
 rail(-rx,zb,-rx,zf);rail(rx,zb,rx,zf);rail(-rx,zf,rx,zf);rail(-rx,zb,-.65,zb);rail(.65,zb,rx,zb);
-[-.42,.42].forEach(x=>limb([x,GROUND,zb-1.1],[x,.5,zb],.07,.07,DARK));
-for(let i=1;i<12;i++){const t=i/12;box(.84,.07,.14,WOOD,0,GROUND+t*4.5,zb-1.1+1.1*t);}
+box(1.3,.15,.45,WOOD,0,GROUND+.08,zb-.2);
 
 // walls: log boards with openings
 const walls=[];
@@ -120,20 +118,63 @@ const items=[];
 function item(name,x,z,rot,w,d,build){
   const g=new THREE.Group();build(g);g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
   g.userData={name,w,d,home:{x,z,rot}};g.traverse(o=>o.userData.root=g);items.push(g);return g;}
-function desk(g){
+function label(text,w,h){
+  const c=document.createElement('canvas');c.width=512;c.height=Math.round(512*h/w);
+  const x=c.getContext('2d');x.fillStyle='#fbf3df';x.fillRect(0,0,c.width,c.height);
+  x.strokeStyle='#74492a';x.lineWidth=14;x.strokeRect(7,7,c.width-14,c.height-14);
+  x.fillStyle='#3b2514';x.textAlign='center';x.textBaseline='middle';
+  let f=c.height*.55;do{x.font='bold '+f+'px system-ui,sans-serif';f-=2;}while(x.measureText(text).width>c.width-50);
+  x.fillText(text,c.width/2,c.height/2);return new THREE.CanvasTexture(c);}
+const tags=[];
+function tag(g,text){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:label(text,.9,.24),depthTest:false}));tags.push(s);s.scale.set(.9,.24,1);s.position.set(0,1.62,-.15);g.add(s);}
+function table(g){
   box(1.5,.07,.7,0xd7ab74,0,.76,0,g);
   [-.68,.68].forEach(x=>[-.28,.28].forEach(z=>box(.07,.73,.07,DARK,x,.365,z,g)));
-  box(.66,.4,.04,0x20252a,0,1.14,-.2,g);box(.6,.34,.01,0x6fb6d8,0,1.14,-.175,g);box(.06,.16,.05,0x20252a,0,.87,-.21,g);
-  box(.5,.025,.18,0xe8e6df,0,.81,.1,g);cyl(.05,.045,.11,0xc9533d,.55,.85,.1,g);
+}
+function aliDesk(g){
+  table(g);tag(g,"Ali's desk");
+  box(.56,.36,.04,0x20252a,0,1.12,-.22,g);box(.5,.3,.01,0x6fb6d8,0,1.12,-.195,g);box(.06,.16,.05,0x20252a,0,.87,-.23,g);
+  // iPad on its stand
+  box(.18,.02,.14,0x9aa0a6,-.52,.805,-.12,g);box(.04,.14,.03,0x9aa0a6,-.52,.87,-.16,g);
+  const pad=new THREE.Group();pad.position.set(-.52,.97,-.12);pad.rotation.set(-.25,.25,0);g.add(pad);
+  box(.28,.21,.018,0x2b2f34,0,0,0,pad);box(.25,.18,.004,0xf2a7b8,0,0,.011,pad);
+  // sketchbook and pencil
+  box(.3,.02,.22,0xffffff,-.08,.806,.12,g);[[-.14,.1,0xe4573d],[-.05,.14,0x3f7fb5],[0,.09,0xf2b632]].forEach(d=>cyl(.032,.032,.004,d[2],d[0],.818,d[1],g));
+  box(.2,.016,.016,0xf2b632,.14,.804,.17,g).rotation.y=.6;
+  // paint palette
+  cyl(.14,.14,.018,0xc79a63,.45,.805,.12,g);
+  [0xd93a2f,0xf28c28,0xf5d327,0x3d9b4a,0x2d6fc4,0x8a4bb0].forEach((c,i)=>cyl(.024,.024,.012,c,.45+Math.cos(i)*.09,.818,.12+Math.sin(i)*.09,g));
+  // cup of brushes and row of paint tubes
+  cyl(.065,.055,.14,0x2f6b60,.58,.865,-.18,g);
+  [0xd93a2f,0xf5d327,0x2d6fc4,0x3d9b4a,0x8a4bb0].forEach((c,i)=>{const b=cyl(.009,.009,.24,c,.545+i*.018,.99,-.18+(i%2)*.02,g);b.rotation.z=(2-i)*.12;});
+  [0xd93a2f,0xf5d327,0x2d6fc4,0xffffff].forEach((c,i)=>box(.04,.03,.12,c,.28+i*.055,.81,-.16,g));
+}
+function sajjuDesk(g){
+  table(g);tag(g,"Sajju's desk");
+  // laptop on a raised stand
+  [-.16,.16].forEach(x=>box(.04,.14,.22,0x9aa0a6,x,.865,-.16,g));
+  box(.46,.02,.28,0xb7bcc2,0,.945,-.15,g);
+  box(.46,.022,.28,0x555b63,0,.968,-.15,g);box(.38,.004,.14,0x23272c,0,.981,-.17,g);
+  const lid=new THREE.Group();lid.position.set(0,.975,-.28);lid.rotation.x=-.2;g.add(lid);
+  box(.46,.3,.016,0x555b63,0,.15,0,lid);box(.42,.26,.004,0x6fb6d8,0,.15,.01,lid);
+  // keyboard and mouse
+  box(.48,.024,.17,0x2b2f34,-.04,.807,.17,g);
+  for(let r=0;r<4;r++)for(let k=0;k<11;k++)box(.032,.01,.028,0xe8e6df,-.24+k*.04,.823,.115+r*.036,g);
+  box(.22,.006,.22,0x2f3b52,.4,.799,.17,g);
+  mesh(new THREE.SphereGeometry(.05,14,10),0xe8e6df,.4,.82,.17,g).scale.set(.8,.5,1.2);
+  // phone on its stand
+  box(.14,.02,.12,0x9aa0a6,-.52,.805,.02,g);box(.14,.04,.02,0x9aa0a6,-.52,.83,.07,g);
+  const ph=new THREE.Group();ph.position.set(-.52,.945,.035);ph.rotation.set(-.28,.3,0);g.add(ph);
+  box(.12,.24,.016,0x15181c,0,0,0,ph);box(.104,.215,.004,0x8fd3b6,0,0,.01,ph);
 }
 function chair(g){
   box(.52,.09,.5,0x3d5a73,0,.48,0,g);box(.52,.55,.08,0x3d5a73,0,.82,.23,g);
   cyl(.04,.04,.4,0x33383d,0,.25,0,g);cyl(.27,.27,.05,0x33383d,0,.04,0,g);
 }
-item('Desk 1',-2.52,-.4,Math.PI/2,1.5,.7,desk);
-item('Desk 2',2.52,-.4,-Math.PI/2,1.5,.7,desk);
-item('Chair 1',-1.8,-.4,Math.PI/2,.55,.55,chair);
-item('Chair 2',1.8,-.4,-Math.PI/2,.55,.55,chair);
+item("Ali's desk",-2.52,-.4,Math.PI/2,1.5,.7,aliDesk);
+item("Sajju's desk",2.52,-.4,-Math.PI/2,1.5,.7,sajjuDesk);
+item("Ali's chair",-1.8,-.4,Math.PI/2,.55,.55,chair);
+item("Sajju's chair",1.8,-.4,-Math.PI/2,.55,.55,chair);
 item('Sofa',0,1.8,0,2.3,.95,g=>{
   const c=0xc2703d,l=0xd4834d;
   box(2.3,.3,.9,c,0,.27,0,g);box(2.3,.65,.24,c,0,.7,.34,g);
@@ -151,6 +192,10 @@ const tv=item('TV',0,-D/2+.15,0,1.5,.1,g=>{
 tv.userData.onWall=true;
 box(3.6,.02,2.4,0x7e8f6a,0,.012,.85);
 
+// name sign outside, above the door
+const sign=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.5),new THREE.MeshStandardMaterial({map:label("Ali & Sajju's Hideout",2.4,.5)}));
+sign.position.set(0,2.6,.12);back.add(sign);
+
 // save and restore layout
 const KEY='treehouse-layout';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(items.map(g=>[g.position.x,g.position.z,g.rotation.y])));}catch(e){}}
@@ -166,7 +211,12 @@ const ring=new THREE.Mesh(new THREE.RingGeometry(.9,1,48),new THREE.MeshBasicMat
 ring.rotation.x=-Math.PI/2;ring.visible=false;scene.add(ring);
 let selected=null;
 const $=id=>document.getElementById(id);
-const chips=items.map(g=>{const b=document.createElement('button');b.textContent=g.userData.name;b.setAttribute('aria-pressed','false');b.onclick=()=>select(g);$('items').appendChild(b);return b;});
+const chips=items.map(g=>{const b=document.createElement('button');b.textContent=g.userData.name;b.setAttribute('aria-pressed','false');b.onclick=()=>{select(g);
+  if(g.userData.name.endsWith('desk')){ // close-up from the chair side
+    outside=false;$('outside').setAttribute('aria-pressed','false');
+    controls.target.set(g.position.x,.95,g.position.z);
+    frame(2.7,[Math.sin(g.rotation.y),.9,Math.cos(g.rotation.y)]);
+  }else if(!outside){controls.target.set(0,.8,0);frame(13,[.25,.85,1]);}};$('items').appendChild(b);return b;});
 function select(g){selected=g;chips.forEach((b,i)=>b.setAttribute('aria-pressed',items[i]===g));$('turn').disabled=!g||!!g.userData.onWall;}
 select(null);
 
@@ -184,7 +234,7 @@ el.addEventListener('pointerdown',e=>{
   off.copy(g.position).sub(h.point);
 },true);
 controls=new THREE.OrbitControls(camera,el);
-controls.target.set(0,.8,0);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=5;controls.maxDistance=45;controls.maxPolarAngle=Math.PI*.52;
+controls.target.set(0,.8,0);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=2;controls.maxDistance=45;controls.maxPolarAngle=Math.PI*.49;
 el.addEventListener('pointermove',e=>{if(!drag)return;aim(e);if(ray.ray.intersectPlane(plane,hit))place(drag,hit.x+off.x,hit.z+off.z);});
 const end=()=>{if(drag){drag=null;controls.enabled=true;save();}};
 el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
@@ -193,8 +243,8 @@ let doorOpen=false,outside=false;
 function frame(dist,dir){const k=Math.max(1,1.15/camera.aspect);camera.position.copy(controls.target).addScaledVector(new THREE.Vector3(...dir).normalize(),dist*k);controls.update();}
 $('turn').onclick=()=>{if(!selected||selected.userData.onWall)return;selected.rotation.y+=Math.PI/4;place(selected,selected.position.x,selected.position.z);save();};
 $('door').onclick=e=>{doorOpen=!doorOpen;e.target.setAttribute('aria-pressed',doorOpen);e.target.textContent=doorOpen?'Close door':'Open door';};
-$('outside').onclick=e=>{outside=!outside;e.target.setAttribute('aria-pressed',outside);frame(outside?22:13,outside?[.6,.28,-1]:[.25,.85,1]);};
-$('reset').onclick=()=>{items.forEach(g=>{const h=g.userData.home;g.rotation.y=h.rot;g.position.set(h.x,0,h.z);});save();select(null);outside=false;$('outside').setAttribute('aria-pressed','false');frame(13,[.25,.85,1]);};
+$('outside').onclick=e=>{outside=!outside;controls.target.set(0,.8,0);e.target.setAttribute('aria-pressed',outside);frame(outside?19:13,outside?[.6,.35,-1]:[.25,.85,1]);};
+$('reset').onclick=()=>{controls.target.set(0,.8,0);items.forEach(g=>{const h=g.userData.home;g.rotation.y=h.rot;g.position.set(h.x,0,h.z);});save();select(null);outside=false;$('outside').setAttribute('aria-pressed','false');frame(13,[.25,.85,1]);};
 addEventListener('keydown',e=>{
   if(!selected)return;
   const k={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];
@@ -207,7 +257,7 @@ new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight;if(!w||!h)r
 const to=new THREE.Vector3();
 renderer.setAnimationLoop(()=>{
   controls.update();
-  roof.visible=outside;
+  roof.visible=outside;tags.forEach(t=>t.visible=!outside);
   walls.forEach(w=>{w.g.visible=outside||to.copy(camera.position).sub(w.p).dot(w.n)<0;});
   tv.visible=walls[0].g.visible&&!(outside&&camera.position.z<-D/2);
   hinge.rotation.y+=((doorOpen?1.9:0)-hinge.rotation.y)*.12;
@@ -217,5 +267,5 @@ renderer.setAnimationLoop(()=>{
 });
 })();
 </script>
-
-</body></html>
+</body>
+</html>
